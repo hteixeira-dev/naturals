@@ -1,0 +1,5 @@
+
+> naturals@0.1.0 build
+> next build --debug
+
+sh: next: command not found

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes float { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-6px) } }
+
+/* Custom Scrollbar Styles */
+/* Main site scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 15, 13, 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #28A263 0%, #0F3C25 100%);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #32B56F 0%, #134A2C 100%);
+  box-shadow: 0 0 10px rgba(40, 162, 99, 0.3);
+}
+
+/* Custom scrollbar for form modal dropdowns */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #28A263 0%, #0F3C25 100%);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #32B56F 0%, #134A2C 100%);
+  box-shadow: 0 0 8px rgba(40, 162, 99, 0.4);
+}
+
+/* Firefox scrollbar support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #28A263 rgba(10, 15, 13, 0.3);
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #28A263 rgba(255, 255, 255, 0.05);
+}
+
+/* === overscan para não cortar o 3D no rodapé === */
+/* ===== Layout do herói sem corte ===== */
+:root{
+  --hero-bleed: 12vh;   /* “sangramento” além de 100vh (aumente se ainda cortar) */
+  --hero-scroll: 40vh;  /* deve combinar com end do GSAP (+=30%) */
+}
+
+/* a seção precisa comportar: 100vh + bleed + scroll */
+.section-3d{
+  position: relative;
+  height: calc(100vh + var(--hero-bleed) + var(--hero-scroll));
+  overflow: visible;
+}
+
+/* sticky com overscan (não corta o 3D) */
+.hero-viewport{
+  position: sticky;
+  top: calc(0px - var(--hero-bleed));
+  height: calc(100vh + var(--hero-bleed));
+  overflow: visible;
+}
+
+/* garanta que a seção do herói não corte nada e que o bg role */
+#hero.hero-section{
+  overflow: visible;
+  background: url("/hero/fundo.jpg") center top / cover no-repeat;
+  background-attachment: scroll !important;
+}
+
+html { scroll-behavior: auto !important; }
+body { overscroll-behavior: none; } /* sem bounce em desktop */
